@@ -11,28 +11,28 @@ ShareRide is a Django-based carpooling application that helps users find and sha
 ## 主要功能 / Key Features
 
 - **用户认证和角色管理** / **User Authentication and Role Management**
-  - 支持乘客和司机两种角色切换
-  - 自定义用户模型，包含头像、手机号、性别、年龄等信息
-  - 司机身份验证（驾驶证信息）
+  - 支持乘客和司机两种角色切换 / Support switching between passenger and driver roles
+  - 自定义用户模型，包含头像、手机号、性别、年龄等信息 / Custom user model with avatar, phone number, gender, age, etc.
+  - 司机身份验证（驾驶证信息） / Driver identity verification (driver's license information)
 
 - **车辆管理** / **Vehicle Management**
-  - 司机可绑定多辆车辆
-  - 车辆信息包括车牌号、车型、座位数、描述等
+  - 司机可绑定多辆车辆 / Drivers can bind multiple vehicles
+  - 车辆信息包括车牌号、车型、座位数、描述等 / Vehicle information includes license plate, model, seating capacity, description, etc.
 
 - **拼车行程系统** / **Ride Management System**
-  - 司机发布拼车行程（起点、终点、出发时间、价格等）
-  - 乘客搜索和预订行程
-  - 实时座位管理
+  - 司机发布拼车行程（起点、终点、出发时间、价格等） / Drivers can publish carpool rides (origin, destination, departure time, price, etc.)
+  - 乘客搜索和预订行程 / Passengers can search and book rides
+  - 实时座位管理 / Real-time seat management
 
 - **预订和订单系统** / **Booking and Order System**
-  - 乘客申请加入行程
-  - 司机审核申请（接受/拒绝）
-  - 订单状态跟踪（进行中、未支付、已支付）
-  - 支付二维码展示
+  - 乘客申请加入行程 / Passengers can apply to join rides
+  - 司机审核申请（接受/拒绝） / Drivers can review applications (accept/reject)
+  - 订单状态跟踪（进行中、未支付、已支付） / Order status tracking (ongoing, unpaid, paid)
+  - 支付二维码展示 / Payment QR code display
 
 - **地图集成** / **Map Integration**
-  - 集成高德地图API
-  - 地点搜索和选择功能
+  - 集成高德地图API / Integration with Amap API
+  - 地点搜索和选择功能 / Location search and selection functionality
 
 ## 技术栈 / Technology Stack
 
@@ -48,9 +48,9 @@ ShareRide is a Django-based carpooling application that helps users find and sha
 - **高德地图API** - 地图服务
 
 ### 开发工具 / Development Tools
-- **Python 3.8+** - 编程语言
-- **Django Crispy Forms** - 表单渲染
-- **Django Widget Tweaks** - 表单定制
+- **Python 3.8+** - 编程语言 / Programming language
+- **Django Crispy Forms** - 表单渲染 / Form rendering
+- **Django Widget Tweaks** - 表单定制 / Form customization
 
 ## 环境要求 / Prerequisites
 
@@ -100,7 +100,7 @@ python manage.py runserver
 ```
 
 2. **访问应用** / **Access the application**
-打开浏览器访问 `http://127.0.0.1:8000/`
+打开浏览器访问 `http://127.0.0.1:8000/` / Open your browser and visit `http://127.0.0.1:8000/`
 
 ## 项目结构 / Project Structure
 
@@ -151,15 +151,3 @@ The project uses Amap (高德地图) API for location services. Note that API fu
 3. 提交更改 / Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 4. 推送到分支 / Push to the branch (`git push origin feature/AmazingFeature`)
 5. 创建 Pull Request / Create a Pull Request
-
-## 许可证 / License
-
-本项目采用 MIT 许可证 / This project is licensed under the MIT License.
-
-## 联系方式 / Contact
-
-如有问题或建议，请通过以下方式联系：
-For questions or suggestions, please contact via:
-
-- 项目地址 / Project URL: [your-repository-url]
-- 邮箱 / Email: [your-email@example.com]
