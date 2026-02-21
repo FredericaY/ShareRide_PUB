@@ -1,0 +1,33 @@
+————super:
+    admin
+    123456
+
+————passenger:
+
+meguru-echo:   历史行程较多
+    2251189@tongji.edu.cn
+    18621188938
+    No123456++
+
+hoshigawarei:
+    2254861@tongji.edu.cn
+    11596426854
+    No123456++
+
+TheTry16:
+    2259761@tongji1.edu.cn
+    14685294621
+    No123456++
+
+FredericaY:  有当前行程
+    23541461@tongji.edu.cn
+    12685794624
+    No123456++  
+
+
+————driver：
+
+FooAuto:
+    2257513@tongji.edu.cn
+    11425896541
+    No123456++

@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareRide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <style>
+        /* --- Standardized Page Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            height: 100vh;
+        }
+
+        .main-content {
+            padding: 50px 16px 16px 16px;
+        }
+
+        /* --- Standardized Top Bar --- */
+        .top-bar {
+            background-color: #ffffff;
+            padding: 16px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- NEW: Back Button Style --- */
+        .back-link {
+            position: absolute;
+            left: 16px;
+            color: #000000;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        /* --- END NEW --- */
+
+        .top-bar-title {
+            color: #000000;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        /* --- Standardized Card Style --- */
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .vehicle-info h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.2em;
+            color: #333333;
+        }
+
+        .vehicle-info p {
+            margin: 0 0 5px 0;
+            font-size: 1em;
+            color: #666666;
+            line-height: 1.5;
+        }
+
+        .vehicle-actions {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* --- Standardized Button Styles --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #000000;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+        }
+
+
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: #343a40;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d3d9df;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        /* --- Empty State --- */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-state p {
+            color: #666666;
+            margin-bottom: 20px;
+        }
+
+        /* --- Floating Action Button (FAB) --- */
+        .add-button {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #000000;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .add-button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="{% url 'user_profile' %}" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1 class="top-bar-title">我的车辆</h1>
+    </div>
+
+    <div class="main-content">
+        {% if vehicles %}
+        {% for vehicle in vehicles %}
+        <div class="card">
+            <div class="vehicle-info">
+                <h3>{{ vehicle.license_plate }}</h3>
+                <p><strong>车型:</strong> {{ vehicle.model }}</p>
+                <p><strong>座位数:</strong> {{ vehicle.capacity }}</p>
+            </div>
+            <div class="vehicle-actions">
+                <a href="{% url 'edit_vehicle' vehicle.pk %}" class="btn btn-secondary"><i
+                        class="fas fa-edit"></i>编辑</a>
+                <a href="{% url 'delete_vehicle' vehicle.pk %}" class="btn btn-danger"><i
+                        class="fas fa-trash"></i>删除</a>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="card empty-state">
+            <p>您还没有添加任何车辆信息。</p>
+            <a href="{% url 'add_vehicle' %}" class="btn btn-primary"><i class="fas fa-plus"></i> 现在去添加</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <a href="{% url 'add_vehicle' %}" class="add-button">+</a>
+
+    <nav class="bottom-navbar">
+        {% if user.role == 'passenger' %}
+        <a href="{% url 'passenger_index' %}" class="nav-item"><i class="fas fa-home"></i><span>首页</span></a>
+        <a href="{% url 'passenger_ongoing_ride' %}" class="nav-item"><i class="fas fa-car"></i><span>当前行程</span></a>
+        <a href="{% url 'passenger_orders' %}" class="nav-item"><i class="fas fa-history"></i><span>历史行程</span></a>
+        {% else %}
+        <a href="{% url 'driver_index' %}" class="nav-item"><i class="fas fa-home"></i><span>首页</span></a>
+        <a href="{% url 'driver_ongoing_ride' %}" class="nav-item"><i class="fas fa-car"></i><span>当前行程</span></a>
+        <a href="{% url 'driver_orders' %}" class="nav-item"><i class="fas fa-history"></i><span>历史行程</span></a>
+        {% endif %}
+        <a href="{% url 'user_profile' %}" class="nav-item active"><i class="fas fa-user"></i><span>我的</span></a>
+    </nav>
+</body>
+
+</html>

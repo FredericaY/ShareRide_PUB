@@ -1,0 +1,384 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShareRide</title>
+    <link rel="stylesheet" href="{% static 'css/passenger_index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+    <!-- 高德地图API -->
+    <script type="text/javascript">
+        window._AMapSecurityConfig = {
+            securityJsCode: 'c5dd7101e9a541b18e53bb42971382f4',
+        }
+    </script>
+    <script src="https://webapi.amap.com/maps?v=2.0&key=ec3ad74c6ca45ef965f559ac75b70816"></script>
+
+    <!-- 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="top-bar search-page">
+        <div class="top-bar-left">
+            <h1 class="top-bar-title">寻找您的<br>完美拼车伙伴</h1>
+        </div>
+    </div>
+
+    <!-- 地图容器 -->
+    <div id="map-container"></div>
+
+    <!-- 搜索栏 -->
+    <div class="sticky-search-container">
+        <form id="search-form" class="search-box" method="get" action="{% url 'passenger_index' %}">
+            <input type="text" name="origin" placeholder="起点" class="search-input" 
+                   value="{{ search_origin }}" autocomplete="off">
+            <div class="search-divider"></div>
+            <input type="text" name="destination" placeholder="终点" class="search-input" 
+                   value="{{ search_destination }}" autocomplete="off">
+            <button type="submit" class="search-button">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <div class="subtitle">
+            {% if search_origin or search_destination %}
+                搜索结果：{% if search_origin %}{{ search_origin }}{% endif %} 
+                {% if search_origin and search_destination %}→{% endif %} 
+                {% if search_destination %}{{ search_destination }}{% endif %}
+            {% else %}
+                浏览当前可拼车的行程
+            {% endif %}
+        </div>
+
+        {% if rides %}
+            {% for ride in rides %}
+            <div class="ride-card">
+                <div class="ride-title">{{ ride.origin }} → {{ ride.destination }}</div>
+                <div class="ride-detail">
+                    <span class="detail-label">上车点：</span>
+                    <span class="detail-value">{{ ride.origin }}</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">司机：</span>
+                    <span class="detail-value">{{ ride.driver.username }}</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">出发时间：</span>
+                    <span class="detail-value">{{ ride.departure_time|date:"Y-m-d H:i" }}</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">可用座位：</span>
+                    <span class="detail-value">{{ ride.available_seats }}</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">价格：</span>
+                    <span class="detail-value">¥{{ ride.price }}/座</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">车辆信息：</span>
+                    <span class="detail-value">{{ ride.vehicle.model }} ({{ ride.vehicle.license_plate }})</span>
+                </div>
+                {% if ride.notes %}
+                <div class="ride-detail">
+                    <span class="detail-label">备注：</span>
+                    <span class="detail-value">{{ ride.notes }}</span>
+                </div>
+                {% endif %}
+
+                <!-- 加入行程表单 -->
+                <form action="{% url 'join_ride' ride.id %}" method="post" class="join-form">
+                    {% csrf_token %}
+                    <div class="seats-selector" data-max-seats="{{ ride.available_seats }}">
+                        <button type="button" class="seat-btn minus" onclick="decreaseSeats(this)">-</button>
+                        <input type="number" name="seats_requested" value="1" min="1" max="{{ ride.available_seats }}" readonly>
+                        <button type="button" class="seat-btn plus" onclick="increaseSeats(this)">+</button>
+                    </div>
+                    <button type="submit" class="join-button">加入行程</button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-rides-message">
+                {% if search_origin or search_destination %}
+                    <p>没有找到符合条件的拼车行程。</p>
+                    <p>要不要换个关键词试试？</p>
+                {% else %}
+                    <p>当前没有可用的拼车行程。</p>
+                    <p>要不要发布一个拼车请求？</p>
+                {% endif %}
+                <a href="{% url 'passenger_add_request' %}" class="btn btn-primary">发布拼车请求</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- 底部加号按钮 -->
+    <a href="{% url 'passenger_add_request' %}" class="add-button">+</a>
+
+    <!-- 底部导航栏 -->
+    <nav class="bottom-navbar">
+        {% if user.role == 'passenger' %}
+        <a href="{% url 'passenger_index' %}" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="{% url 'passenger_ongoing_ride' %}" class="nav-item">
+            <i class="fas fa-car"></i>
+            <span>当前行程</span>
+        </a>
+        <a href="{% url 'passenger_orders' %}" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>历史行程</span>
+        </a>
+        {% else %}
+        <a href="{% url 'driver_index' %}" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="{% url 'driver_ongoing_ride' %}" class="nav-item">
+            <i class="fas fa-car"></i>
+            <span>当前行程</span>
+        </a>
+        <a href="{% url 'driver_orders' %}" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>历史行程</span>
+        </a>
+        {% endif %}
+        <a href="{% url 'user_profile' %}" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </nav>
+
+    <style>
+        /* 加入行程表单样式 */
+        .join-form {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .seats-selector {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 4px;
+        }
+
+        .seat-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: #000000;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .seat-btn:hover {
+            background: #333333;
+        }
+
+        .seats-selector input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333333;
+        }
+
+        .join-button {
+            flex: 1;
+            padding: 8px 16px;
+            background: #000000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .join-button:hover {
+            background: #333333;
+        }
+
+        /* 搜索栏样式更新 */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 8px;
+            font-size: 14px;
+            outline: none;
+            background: transparent;
+        }
+
+        .search-divider {
+            width: 1px;
+            height: 20px;
+            background: #e0e0e0;
+            margin: 0 8px;
+        }
+
+        .search-button {
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-button:hover {
+            color: #333333;
+        }
+
+        .search-button i {
+            font-size: 16px;
+        }
+
+        /* 搜索结果提示样式 */
+        .subtitle {
+            text-align: center;
+            color: #666666;
+            margin: 10px 0 20px;
+            font-size: 14px;
+        }
+
+        /* 无搜索结果提示样式 */
+        .no-rides-message {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .no-rides-message p {
+            margin: 10px 0;
+            color: #666666;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #000000;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #333333;
+        }
+    </style>
+
+    <script>
+        // 初始化高德地图
+        var map = new AMap.Map('map-container', {
+            zoom: 15,  // 缩放级别
+            center: [116.397428, 39.90923],  // 中心点坐标（北京天安门）
+            viewMode: '2D'  // 使用2D视图
+        });
+
+        // 添加地图控件
+        AMap.plugin(['AMap.ToolBar', 'AMap.Scale'], function () {
+            map.addControl(new AMap.ToolBar());
+            map.addControl(new AMap.Scale());
+        });
+
+        // 实现搜索栏滚动时固定在顶部
+        window.addEventListener('scroll', function () {
+            const searchContainer = document.querySelector('.sticky-search-container');
+            const mapContainer = document.getElementById('map-container');
+            const mapBottom = mapContainer.getBoundingClientRect().bottom;
+
+            if (mapBottom <= 0) {
+                searchContainer.classList.add('fixed');
+            } else {
+                searchContainer.classList.remove('fixed');
+            }
+        });
+
+        function decreaseSeats(btn) {
+            const input = btn.parentElement.querySelector('input');
+            const currentValue = parseInt(input.value);
+            if (currentValue > 1) {
+                input.value = currentValue - 1;
+            }
+        }
+
+        function increaseSeats(btn) {
+            const input = btn.parentElement.querySelector('input');
+            const maxSeats = parseInt(btn.parentElement.dataset.maxSeats);
+            const currentValue = parseInt(input.value);
+            if (currentValue < maxSeats) {
+                input.value = currentValue + 1;
+            }
+        }
+
+        // 搜索表单处理
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchForm = document.getElementById('search-form');
+            const originInput = searchForm.querySelector('input[name="origin"]');
+            const destinationInput = searchForm.querySelector('input[name="destination"]');
+            let searchTimeout;
+
+            // 实时搜索处理函数
+            function handleSearch() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    searchForm.submit();
+                }, 500); // 500ms 延迟，避免频繁请求
+            }
+
+            // 监听输入事件
+            originInput.addEventListener('input', handleSearch);
+            destinationInput.addEventListener('input', handleSearch);
+
+            // 处理回车键提交
+            searchForm.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    searchForm.submit();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

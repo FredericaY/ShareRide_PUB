@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShareRide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+</head>
+
+<body class="bg-gray-50">
+
+    <div class="mx-auto max-w-[500px] min-h-screen relative px-4 py-6">
+
+        <!-- 行程信息 -->
+        <section class="bg-white rounded-xl shadow p-4 mb-5">
+            <h2 class="text-lg font-semibold text-blue-600 border-l-4 border-blue-500 pl-2 mb-3">行程信息</h2>
+            <div class="text-gray-700 space-y-1">
+                <p><span class="font-bold">出发时间：</span>{{ order.driver_order.ride.departure_time|date:"Y年n月j日 H:i" }}
+                </p>
+                <p><span class="font-bold">出发地：</span>{{ order.driver_order.ride.origin|default:"null" }}</p>
+                <p><span class="font-bold">目的地：</span>{{ order.driver_order.ride.destination|default:"null" }}</p>
+                <p><span class="font-bold">预计时长：</span>{{ order.driver_order.ride.estimated_duration|default:"null" }}
+                </p>
+            </div>
+        </section>
+
+        <!-- 预定信息 -->
+        <section class="bg-white rounded-xl shadow p-4 mb-5">
+            <h2 class="text-lg font-semibold text-blue-600 border-l-4 border-blue-500 pl-2 mb-3">预定信息</h2>
+            <div class="text-gray-700 space-y-1">
+                <p><span class="font-bold">预定座位：</span>{{ order.booking.seats_requested|default:"null" }} 个</p>
+                <p><span class="font-bold">订单金额：</span>¥{{ order.fare|default:"null" }}</p>
+                <p><span class="font-bold">申请状态：</span>
+                    {% if order.booking.status == "pending" %}
+                    <span class="px-2 py-1 rounded-full text-xs bg-yellow-100 text-yellow-700">待审核</span>
+                    {% elif order.booking.status == "accepted" %}
+                    <span class="px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-700">已接受</span>
+                    {% elif order.booking.status == "rejected" %}
+                    <span class="px-2 py-1 rounded-full text-xs bg-red-100 text-red-700">已拒绝</span>
+                    {% else %}
+                    <span class="text-gray-500">null</span>
+                    {% endif %}
+                </p>
+                <p><span class="font-bold">订单状态：</span>
+                    {% if order.status == "unpaid" %}
+                    <span class="px-2 py-1 rounded-full text-xs bg-red-100 text-red-700">未支付</span>
+                    {% elif order.status == "paid" %}
+                    <span class="px-2 py-1 rounded-full text-xs bg-green-100 text-green-700">已支付</span>
+                    {% elif order.status == "ongoing" %}
+                    <span class="px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-700">进行中</span>
+                    {% else %}
+                    <span class="text-gray-500">null</span>
+                    {% endif %}
+                </p>
+            </div>
+        </section>
+
+        <!-- 司机信息 -->
+        <section class="bg-white rounded-xl shadow p-4 mb-5">
+            <h2 class="text-lg font-semibold text-blue-600 border-l-4 border-blue-500 pl-2 mb-3">司机信息</h2>
+            <div class="flex items-center space-x-4">
+                <img src="{% if order.driver_order.driver.avatar %}{{ order.driver_order.driver.avatar.url }}{% else %}{% static 'images/default_avatar.png' %}{% endif %}"
+                    alt="头像" class="w-14 h-14 rounded-full object-cover border">
+                <div class="text-gray-700">
+                    <p class="font-bold">{{ order.driver_order.driver.username|default:"null" }}</p>
+                    <p class="text-sm">电话：{{ order.driver_order.driver.phone_number|default:"null" }}</p>
+                    <p class="text-sm">评分：{{ order.driver_order.driver.driver_rating|default:"null" }}</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 车辆信息 -->
+        <section class="bg-white rounded-xl shadow p-4">
+            <h2 class="text-lg font-semibold text-blue-600 border-l-4 border-blue-500 pl-2 mb-3">车辆信息</h2>
+            <div class="text-gray-700 space-y-1">
+                <p><span class="font-bold">车牌号：</span>{{ order.driver_order.ride.vehicle.license_plate|default:"null" }}
+                </p>
+                <p><span class="font-bold">车型：</span>{{ order.driver_order.ride.vehicle.model|default:"null" }}</p>
+                <p><span class="font-bold">描述：</span>{{ order.driver_order.ride.vehicle.description|default:"null" }}
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 返回按钮（悬浮底部） -->
+        <a href="{% url 'passenger_orders' %}"
+            class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-6 py-2 rounded-full shadow-lg hover:bg-blue-700 transition">
+            返回订单列表
+        </a>
+
+    </div>
+
+</body>
+
+</html>

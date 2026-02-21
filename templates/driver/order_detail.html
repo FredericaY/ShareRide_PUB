@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShareRide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+</head>
+<body class="bg-gray-50">
+<div class="mx-auto max-w-[500px] min-h-screen relative px-4 py-6">
+
+    <!-- 行程信息 -->
+    <section class="bg-white rounded-xl shadow p-4 mb-5">
+        <h2 class="text-lg font-semibold text-blue-600 border-l-4 border-blue-500 pl-2 mb-3">行程信息</h2>
+        <div class="text-gray-700 space-y-1">
+            <p><span class="font-bold">出发时间：</span>{{ ride.departure_time|date:"Y年n月j日 H:i" }}</p>
+            <p><span class="font-bold">出发地：</span>{{ ride.origin }}</p>
+            <p><span class="font-bold">目的地：</span>{{ ride.destination }}</p>
+            <p><span class="font-bold">预计时长：</span>{{ ride.estimated_duration|default:"无" }}</p>
+        </div>
+    </section>
+
+    <!-- 车辆信息 -->
+    <section class="bg-white rounded-xl shadow p-4 mb-5">
+        <h2 class="text-lg font-semibold text-blue-600 border-l-4 border-blue-500 pl-2 mb-3">车辆信息</h2>
+        <div class="text-gray-700 space-y-1">
+            <p><span class="font-bold">车牌号：</span>{{ vehicle.license_plate }}</p>
+            <p><span class="font-bold">车型：</span>{{ vehicle.model }}</p>
+            <p><span class="font-bold">描述：</span>{{ vehicle.description|default:"无" }}</p>
+        </div>
+    </section>
+
+    <!-- 乘客信息 -->
+    <section class="bg-white rounded-xl shadow p-4 mb-5">
+        <h2 class="text-lg font-semibold text-blue-600 border-l-4 border-blue-500 pl-2 mb-3">乘客信息</h2>
+        {% for p in passengers %}
+        <div class="flex items-center justify-between border-b py-2">
+            <div class="flex items-center space-x-3">
+                <img src="{{ p.avatar|default:"/static/images/default_avatar.png" }}" class="w-10 h-10 rounded-full object-cover border" alt="头像">
+                <div>
+                    <p class="font-bold text-gray-800">{{ p.username }}</p>
+                    <p class="text-xs text-gray-500">电话：{{ p.phone }}</p>
+                </div>
+            </div>
+            <div class="text-right text-sm">
+                <p class="text-gray-600">¥{{ p.fare }} / {{ p.seats }}座</p>
+                {% if p.status == 'paid' %}
+                    <span class="inline-block mt-1 px-2 py-1 text-xs rounded-full bg-green-100 text-green-700">
+                        ✅ 已支付
+                    </span>
+                {% elif p.status == 'unpaid' %}
+                    <span class="inline-block mt-1 px-2 py-1 text-xs rounded-full bg-red-100 text-red-700">
+                        ⏳ 未支付
+                    </span>
+                {% else %}
+                    <span class="inline-block mt-1 px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">
+                        {{ p.status }}
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-sm text-gray-400">暂无乘客信息</p>
+        {% endfor %}
+    </section>
+
+    <!-- 返回按钮 -->
+    <a href="{% url 'driver_orders' %}"
+       class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-6 py-2 rounded-full shadow-lg hover:bg-blue-700 transition">
+        返回订单列表
+    </a>
+
+</div>
+</body>
+</html>

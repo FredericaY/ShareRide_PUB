@@ -1,0 +1,224 @@
+/* 字体比例系统 */
+:root {
+    /* 基础字体大小 */
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 24px;
+    --font-size-3xl: 28px;
+    
+    /* 行高 */
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+    
+    /* 字重 */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+}
+
+/* 底部导航栏样式 */
+.bottom-navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 0 auto;
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #777777;
+    font-size: var(--font-size-xs);
+}
+
+.nav-item i {
+    font-size: var(--font-size-lg);
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
+    color: #e74c3c;
+}
+
+/* 通用顶部导航栏样式 */
+.top-bar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 16px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 500px;
+    margin: 0 auto;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #333333;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: #e0e0e0;
+    transform: translateX(-2px);
+}
+
+.back-button i {
+    font-size: var(--font-size-sm);
+}
+
+.top-bar-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: #333333;
+    margin: 0;
+    line-height: var(--line-height-tight);
+    letter-spacing: -0.02em;
+}
+
+.top-bar-subtitle {
+    font-size: var(--font-size-sm);
+    color: #666666;
+    margin-top: 4px;
+    line-height: var(--line-height-normal);
+    font-weight: var(--font-weight-normal);
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-bar-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #333333;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.top-bar-action:hover {
+    background: #e0e0e0;
+    transform: translateY(-1px);
+}
+
+.top-bar-action i {
+    font-size: 14px;
+}
+
+/* 响应式调整 */
+@media (max-width: 480px) {
+    :root {
+        --font-size-xs: 11px;
+        --font-size-sm: 13px;
+        --font-size-base: 15px;
+        --font-size-lg: 17px;
+        --font-size-xl: 19px;
+        --font-size-2xl: 22px;
+        --font-size-3xl: 26px;
+    }
+
+    .top-bar {
+        padding: 14px 16px;
+    }
+
+    .back-button {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (min-width: 769px) {
+    :root {
+        --font-size-xs: 13px;
+        --font-size-sm: 15px;
+        --font-size-base: 17px;
+        --font-size-lg: 19px;
+        --font-size-xl: 21px;
+        --font-size-2xl: 26px;
+        --font-size-3xl: 30px;
+    }
+}
+
+/* 页面特定样式调整 */
+.main-content {
+    /* 移除覆盖规则 */
+}
+
+/* 搜索页面特殊样式 */
+.search-page .top-bar {
+    background: transparent;
+    box-shadow: none;
+    border-bottom: none;
+    padding: 15px 20px 0;
+}
+
+.search-page .main-content {
+    padding-top: 0;
+}
+
+.search-page .top-bar-title {
+    font-size: var(--font-size-3xl);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+/* 当前行程页面特殊样式 */
+.ongoing-page .top-bar {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.ongoing-page .main-content {
+    padding-top: 240px;
+}
+
+/* 添加请求页面特殊样式 */
+.add-request-page .top-bar {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.add-request-page .main-content {
+    padding-top: 0;
+}

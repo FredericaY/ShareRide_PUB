@@ -1,0 +1,298 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="{% static 'css/passenger_index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <title>ShareRide</title>
+
+    <style>
+        /* Replicating the style from your provided index.html */
+        body {
+            background-color: #f8f9fa;
+            /* Consistent background color */
+        }
+
+        .top-bar.search-page {
+            background-color: #ffffff;
+            /* Match top bar background */
+        }
+
+        .top-bar-title {
+            color: #000000;
+            /* Match title color */
+        }
+
+        .sticky-search-container {
+            background-color: #f8f9fa;
+            /* Match sticky container background */
+            padding: 10px 16px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 8px;
+            font-size: 14px;
+            outline: none;
+            background: transparent;
+        }
+
+        .search-divider {
+            width: 1px;
+            height: 20px;
+            background: #e0e0e0;
+            margin: 0 8px;
+        }
+
+        .search-button {
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: #000000;
+        }
+
+        .main-content {
+            padding-top: 5px;
+            /* Adjust as needed */
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666666;
+            margin: 10px 0 20px;
+            font-size: 14px;
+        }
+
+        .ride-card {
+            background: #ffffff;
+            border-radius: 8px;
+            margin: 0 16px 16px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .ride-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 12px;
+        }
+
+        .ride-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            color: #888888;
+        }
+
+        .detail-value {
+            color: #333333;
+            font-weight: 500;
+        }
+
+        /* Form styling to match your file */
+        .accept-form {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .vehicle-selector select,
+        .price-input input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 14px;
+            background: #f8f9fa;
+        }
+
+        .accept-button {
+            grid-column: 1 / -1;
+            padding: 12px 16px;
+            background: #000000;
+            /* Black button to match */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .accept-button:hover {
+            background: #333333;
+            /* Darker hover effect */
+        }
+
+        .no-rides-message {
+            text-align: center;
+            padding: 40px 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            margin: 20px 16px;
+        }
+
+        .no-rides-message p {
+            margin: 10px 0;
+            color: #666666;
+        }
+
+        /* Bottom Navbar styling to match */
+        /* .bottom-navbar {
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1);
+            padding: 8px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #888888;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        } */
+    </style>
+</head>
+
+<body>
+    <div class="top-bar search-page">
+        <div class="top-bar-left">
+            <h1 class="top-bar-title">发现新<br>的乘车请求</h1>
+        </div>
+    </div>
+
+    <div class="sticky-search-container">
+        <form id="search-form" class="search-box" method="get" action="{% url 'driver_index' %}">
+            <input type="text" name="origin" placeholder="搜索起点" class="search-input" value="{{ search_origin }}"
+                autocomplete="off">
+            <div class="search-divider"></div>
+            <input type="text" name="destination" placeholder="搜索终点" class="search-input"
+                value="{{ search_destination }}" autocomplete="off">
+            <button type="submit" class="search-button">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+    </div>
+
+    <div class="main-content">
+        <div class="subtitle">
+            {% if search_origin or search_destination %}
+            搜索结果：{% if search_origin %}{{ search_origin }}{% endif %}
+            {% if search_origin and search_destination %}→{% endif %}
+            {% if search_destination %}{{ search_destination }}{% endif %}
+            {% else %}
+            浏览所有乘客的拼车请求
+            {% endif %}
+        </div>
+
+        {% if ride_requests %}
+        {% for request in ride_requests %}
+        <div class="ride-card">
+            <div class="ride-title">{{ request.origin }} → {{ request.destination }}</div>
+            <div class="ride-detail">
+                <span class="detail-label">乘客：</span>
+                <span class="detail-value">{{ request.passenger.username }}</span>
+            </div>
+            <div class="ride-detail">
+                <span class="detail-label">期望出发时间：</span>
+                <span class="detail-value">{{ request.departure_time|date:"Y-m-d H:i" }}</span>
+            </div>
+            <div class="ride-detail">
+                <span class="detail-label">请求座位数：</span>
+                <span class="detail-value">{{ request.seats_requested }}</span>
+            </div>
+            {% if request.notes %}
+            <div class="ride-detail">
+                <span class="detail-label">备注：</span>
+                <span class="detail-value">{{ request.notes }}</span>
+            </div>
+            {% endif %}
+
+            <form action="{% url 'accept_ride_request' request.id %}" method="post" class="accept-form">
+                {% csrf_token %}
+                <div class="vehicle-selector">
+                    <select name="vehicle_id" required>
+                        <option value="" disabled selected>选择您的车辆</option>
+                        {% for vehicle in user.vehicles.all %}
+                        <option value="{{ vehicle.id }}">{{ vehicle.model }} ({{ vehicle.license_plate }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="price-input">
+                    <input type="number" name="price" placeholder="价格/座" required min="0" step="0.01">
+                </div>
+                <button type="submit" class="accept-button">接受订单</button>
+            </form>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="no-rides-message">
+            <p>当前没有找到符合条件的乘客请求。</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <nav class="bottom-navbar">
+        <a href="{% url 'driver_index' %}" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="{% url 'driver_ongoing_ride' %}" class="nav-item">
+            <i class="fas fa-car"></i>
+            <span>当前行程</span>
+        </a>
+        <a href="{% url 'driver_orders' %}" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>历史行程</span>
+        </a>
+        <a href="{% url 'user_profile' %}" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </nav>
+</body>
+
+</html>

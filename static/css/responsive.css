@@ -1,0 +1,264 @@
+/* 通用响应式样式 */
+
+/* 基础断点 */
+:root {
+    --mobile: 480px;
+    --tablet: 768px;
+    --desktop: 1024px;
+    --large-desktop: 1280px;
+}
+
+/* 通用容器响应式样式 */
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* 响应式字体大小 */
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 769px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* 响应式布局调整 */
+@media (max-width: 480px) {
+    .main-content {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 0.875rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .main-content {
+        padding: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 769px) {
+    .main-content {
+        padding: 30px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+}
+
+/* 响应式卡片样式 */
+@media (max-width: 480px) {
+    .ride-card {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .ride-title {
+        font-size: 1rem;
+    }
+
+    .ride-detail {
+        font-size: 0.875rem;
+    }
+}
+
+@media (min-width: 481px) {
+    .ride-card {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+}
+
+/* 响应式表单元素 */
+@media (max-width: 480px) {
+    input, select, textarea {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .action-button {
+        width: 100%;
+    }
+}
+
+@media (min-width: 481px) {
+    input, select, textarea {
+        font-size: 16px;
+        padding: 12px 15px;
+    }
+
+    .button-group {
+        flex-direction: row;
+        gap: 12px;
+    }
+}
+
+/* 响应式导航栏 */
+@media (max-width: 480px) {
+    .bottom-navbar {
+        padding: 8px 0;
+    }
+
+    .nav-item {
+        font-size: 0.75rem;
+    }
+
+    .nav-item i {
+        font-size: 1.25rem;
+    }
+}
+
+@media (min-width: 481px) {
+    .bottom-navbar {
+        padding: 12px 0;
+    }
+
+    .nav-item {
+        font-size: 0.875rem;
+    }
+
+    .nav-item i {
+        font-size: 1.5rem;
+    }
+}
+
+/* 响应式地图容器 */
+@media (max-width: 480px) {
+    #map-container {
+        height: 150px;
+    }
+}
+
+@media (min-width: 481px) {
+    #map-container {
+        height: 200px;
+    }
+}
+
+/* 响应式搜索栏 */
+@media (max-width: 480px) {
+    .search-box {
+        padding: 8px;
+    }
+
+    .search-input {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .search-button {
+        padding: 6px;
+    }
+}
+
+@media (min-width: 481px) {
+    .search-box {
+        padding: 12px;
+    }
+
+    .search-input {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .search-button {
+        padding: 8px;
+    }
+}
+
+/* 响应式状态标签 */
+@media (max-width: 480px) {
+    .status-badge {
+        font-size: 0.75rem;
+        padding: 3px 6px;
+    }
+}
+
+@media (min-width: 481px) {
+    .status-badge {
+        font-size: 0.875rem;
+        padding: 4px 8px;
+    }
+}
+
+/* 响应式按钮 */
+@media (max-width: 480px) {
+    .btn-primary, .action-button, .submit-button {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 481px) {
+    .btn-primary, .action-button, .submit-button {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+}
+
+/* 响应式消息提示 */
+@media (max-width: 480px) {
+    .message {
+        padding: 10px;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+}
+
+@media (min-width: 481px) {
+    .message {
+        padding: 12px 15px;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+}
+
+/* 响应式无数据提示 */
+@media (max-width: 480px) {
+    .no-rides-message, .no-ongoing-ride {
+        padding: 20px 15px;
+    }
+
+    .no-rides-message p, .no-ongoing-ride p {
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 481px) {
+    .no-rides-message, .no-ongoing-ride {
+        padding: 30px 20px;
+    }
+
+    .no-rides-message p, .no-ongoing-ride p {
+        font-size: 16px;
+    }
+} 

@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareRide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* --- Standardized Page Styles --- */
+        body {
+            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding-top: 60px;
+            /* Space for top bar */
+        }
+
+        /* --- Standardized Top Bar --- */
+        .top-bar {
+            background-color: #ffffff;
+            padding: 16px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .back-link {
+            color: #000;
+            font-size: 18px;
+            text-decoration: none;
+            position: absolute;
+            left: 16px;
+        }
+
+        .top-bar-title {
+            color: #000000;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+            flex-grow: 1;
+            text-align: center;
+            padding-right: 30px;
+            /* Balance the back button */
+        }
+
+        .main-content {
+            padding: 16px;
+        }
+
+        /* --- Standardized Card Style --- */
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h1 {
+            font-size: 1.5em;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .card p.warning {
+            font-weight: 500;
+            color: #c0392b;
+        }
+
+        /* --- Standardized Button Styles --- */
+        .form-actions {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            box-sizing: border-box;
+            /* <<<--- 此处为修复问题的关键 --- */
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: #343a40;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d3d9df;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="{% url 'manage_vehicles' %}" class="back-link"><i class="fas fa-arrow-left"></i></a>
+        <h1 class="top-bar-title">确认删除</h1>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <h1>您确定吗？</h1>
+            <p>确定要删除车辆 <strong>{{ vehicle.license_plate }} ({{ vehicle.model }})</strong> 吗?</p>
+            <p class="warning">此操作无法撤销。</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger"><i class="fas fa-trash-alt"></i> 是，删除</button>
+                    <a href="{% url 'manage_vehicles' %}" class="btn btn-secondary">不，返回</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

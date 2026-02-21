@@ -1,0 +1,75 @@
+# Python
+*.pyc
+*.pyo
+__pycache__/
+.Python
+env/
+venv/
+lib/
+include/
+bin/
+share/
+local/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Django specific
+*.log
+*.pot
+*.mo
+*.js.map
+*.css.map
+
+/media/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+.Trashes
+Thumbs.db
+
+# Virtualenv
+.env
+venv/
+env/
+
+# Uploaded Media
+media/*
+
+# Secret files
+*.env
+.env.local
+
+# pytest cache
+.pytest_cache/
+
+# mypy cache
+.mypy_cache/
+
+# black formatting cache
+.black_cache/
+
+# build outputs
+build/
+dist/
+*.egg-info/
+
+# Celerybeat schedule file
+celerybeat-schedule
+
+# Node.js (if applicable)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Docker
+docker-compose.override.yml
+
+# Other
+*.bak
+*.swp
+*~

@@ -1,0 +1,258 @@
+/* 当前行程页面特定样式 */
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    margin-left: 8px;
+    background-color: #f5f5f5;
+    color: #333333;
+    border: 1px solid #e0e0e0;
+}
+
+.status-unpaid {
+    background-color: #f5f5f5;
+    color: #333333;
+}
+
+.status-paid {
+    background-color: #f5f5f5;
+    color: #333333;
+}
+
+.action-button {
+    display: inline-block;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    margin-top: 10px;
+    text-align: center;
+    background-color: #000000;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.action-button:hover {
+    background-color: #333333;
+}
+
+.pay-button {
+    background-color: #000000;
+    color: white;
+}
+
+.pay-button:hover {
+    background-color: #333333;
+}
+
+.contact-button {
+    background-color: #000000;
+    color: white;
+    margin-left: 10px;
+}
+
+.contact-button:hover {
+    background-color: #333333;
+}
+
+.no-ongoing-ride {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666666;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.no-ongoing-ride i {
+    font-size: 48px;
+    color: #e0e0e0;
+    margin-bottom: 16px;
+}
+
+.no-ongoing-ride p {
+    font-size: var(--font-size-base);
+    margin-bottom: 8px;
+    line-height: var(--line-height-normal);
+}
+
+.no-ongoing-ride a {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 24px;
+    background-color: #000000;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: var(--font-weight-medium);
+    transition: background-color 0.3s ease;
+}
+
+.no-ongoing-ride a:hover {
+    background-color: #333333;
+}
+
+/* 主内容区域样式 */
+.main-content.ongoing-ride-content {
+    padding-top: 240px;
+    padding-bottom: 140px;
+    padding-left: 16px;
+    padding-right: 16px;
+    max-width: 800px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+/* 卡片样式优化 */
+.ride-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.ride-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: 12px;
+    line-height: var(--line-height-tight);
+    display: flex;
+    align-items: center;
+}
+
+.ride-detail {
+    font-size: var(--font-size-sm);
+    margin-bottom: 6px;
+    display: flex;
+    line-height: var(--line-height-normal);
+}
+
+.detail-label {
+    font-weight: var(--font-weight-medium);
+    margin-right: 6px;
+    color: #333333;
+    min-width: 70px;
+}
+
+.detail-value {
+    color: #555555;
+    flex: 1;
+}
+
+/* 按钮组样式 */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.action-button {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.review-button {
+    background-color: #ffffff;
+    color: #333333;
+}
+
+.review-button:hover {
+    background-color: #f5f5f5;
+}
+
+.pay-button {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+}
+
+.pay-button:hover {
+    background-color: #333333;
+}
+
+/* 响应式调整 */
+@media (max-width: 480px) {
+    .main-content.ongoing-ride-content {
+        padding-top: 200px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .main-content.ongoing-ride-content {
+        padding-top: 220px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+@media (min-width: 769px) {
+    .main-content.ongoing-ride-content {
+        padding-top: 240px;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    margin: 20px 0 10px;
+    padding-left: 15px;
+    border-left: 4px solid #4CAF50;
+}
+
+/* 移除橙色边框 */
+.request-card {
+    /* 移除 border-left: 4px solid #FFA500; */
+}
+
+.status-pending {
+    background-color: #f5f5f5;
+    color: #666666;
+    border: 1px solid #e0e0e0;
+}
+
+.cancel-button {
+    background-color: #ff4444;
+    color: white;
+}
+
+.cancel-button:hover {
+    background-color: #cc0000;
+}
+
+/* 调整卡片间距 */
+.ride-card {
+    margin-bottom: 15px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.1rem;
+        margin: 15px 0 8px;
+    }
+    
+    .ride-card {
+        margin-bottom: 12px;
+    }
+} 

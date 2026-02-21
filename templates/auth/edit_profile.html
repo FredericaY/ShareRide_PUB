@@ -1,0 +1,399 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareRide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <style>
+        /* 基本页面和字体设置 */
+        :root {
+            --font-size-xs: 0.8em;
+            --font-size-sm: 0.9em;
+            --font-size-base: 1em;
+            --font-weight-medium: 500;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+            /* 为底部导航栏留出空间 */
+        }
+
+        /* 顶部导航栏 */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 0 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            z-index: 1000;
+            border-bottom: 1px solid #f0f0f0;
+            height: 60px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+        }
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-button {
+            color: #333;
+            text-decoration: none;
+            font-size: 1.2em;
+        }
+
+        .top-bar-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            padding-top: 70px;
+            /* 顶部导航栏高度 + 间距 */
+        }
+
+        /* 表单卡片 */
+        .form-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 0 15px 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-card h1 {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin: 0 0 25px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* 表单组 */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        /* 输入框通用样式 */
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="file"],
+        .form-group input[type="date"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+            color: #495057;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #80bdff;
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        /* 单选框 */
+        .form-group ul {
+            list-style: none;
+            padding: 0;
+            margin: 5px 0 0 0;
+        }
+
+        .form-group ul li {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 25px;
+        }
+
+        .form-group ul li input[type="radio"] {
+            margin-right: 6px;
+        }
+
+        .form-group ul li label {
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+
+        /* 错误提示 */
+        .form-errors {
+            font-size: 0.875em;
+            margin-top: 6px;
+            padding: 10px 15px;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-left: 5px solid #e74c3c;
+            border-radius: 4px;
+        }
+
+        .form-errors p {
+            margin: 0;
+            color: #721c24;
+        }
+
+        /* 帮助文本 */
+        .form-text,
+        .text-muted {
+            font-size: var(--font-size-sm);
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        /* 图片预览 */
+        .current-avatar-section,
+        .current-image-preview {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .current-avatar-section p,
+        .current-image-preview p {
+            margin: 0 0 8px 0;
+            font-weight: 500;
+        }
+
+        .current-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .current-qr-image {
+            max-width: 120px;
+            max-height: 120px;
+            border-radius: 8px;
+        }
+
+        /* 司机认证部分 */
+        .driver-verification-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* 按钮 */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .profile-btn {
+            flex: 1;
+            max-width: 160px;
+            min-width: 120px;
+            padding: 12px 0;
+            font-size: 1em;
+            font-weight: 500;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .profile-btn i {
+            margin-right: 6px;
+        }
+
+        .profile-btn-primary {
+            background-color: #333;
+            color: white;
+        }
+
+        .profile-btn-secondary {
+            background-color: #989899;
+            color: white;
+        }
+
+        /* 消息提示 */
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .messages li {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .messages li.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .messages li.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top-bar">
+        <div class="top-bar-left">
+            <a href="{% url 'user_profile' %}" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="top-bar-title">编辑个人信息</h1>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="form-card">
+            <h1>{{ page_title }}</h1>
+
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% for field in form %}
+                {# --- Special handling for image fields to show preview --- #}
+                {% if field.name == "avatar" %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {% if field.value %}
+                    <div class="current-avatar-section">
+                        <p>当前头像</p>
+                        <img src="{{ field.value.url }}" alt="当前头像" class="current-avatar">
+                    </div>
+                    {% endif %}
+                    {{ field }}
+                    {% if field.errors %}<div class="form-errors">{% for error in field.errors %}<p>{{ error }}</p>
+                        {%endfor %}</div>{% endif %}
+                </div>
+                {% elif field.name == "payment_qr_code" or field.name == "license_image" or field.name == "license_number" or field.name == "license_expiry"%}
+                {# Render driver-only fields if user is a driver #}
+                {% if user.role == 'driver' %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {% if field.value %}
+                    <div class="current-image-preview">
+                        <p>当前图片</p>
+                        <img src="{{ field.value.url }}" alt="当前图片" class="current-qr-image">
+                    </div>
+                    {% endif %}
+                    {{ field }}
+                    {% if field.help_text %}<small class="form-text text-muted">{{ field.help_text }}</small>{% endif %}
+                    {% if field.errors %}<div class="form-errors">{% for error in field.errors %}<p>{{ error }}</p>
+                        {%endfor %}</div>{% endif %}
+                </div>
+                {% endif %}
+                {% else %}
+                {# --- Default field rendering --- #}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}<small class="form-text text-muted">{{ field.help_text }}</small>{% endif %}
+                    {% if field.errors %}<div class="form-errors">{% for error in field.errors %}<p>{{ error }}</p>
+                        {%endfor %}</div>{% endif %}
+                </div>
+                {% endif %}
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="form-actions">
+                    <button type="submit" class="profile-btn profile-btn-primary">
+                        <i class="fas fa-save"></i> 保存更改
+                    </button>
+                    <a href="{% url 'user_profile' %}" class="profile-btn profile-btn-secondary">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <nav class="bottom-navbar">
+        {% if user.role == 'passenger' %}
+        <a href="{% url 'passenger_index' %}" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="{% url 'passenger_ongoing_ride' %}" class="nav-item">
+            <i class="fas fa-car"></i>
+            <span>当前行程</span>
+        </a>
+        <a href="{% url 'passenger_orders' %}" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>历史行程</span>
+        </a>
+        {% else %}
+        <a href="{% url 'driver_index' %}" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="{% url 'driver_ongoing_ride' %}" class="nav-item">
+            <i class="fas fa-car"></i>
+            <span>当前行程</span>
+        </a>
+        <a href="{% url 'driver_orders' %}" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>历史行程</span>
+        </a>
+        {% endif %}
+        <a href="{% url 'user_profile' %}" class="nav-item active">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </nav>
+</body>
+
+</html>

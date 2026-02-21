@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareRide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+</head>
+
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1 class="auth-title">登录</h1>
+
+            {% if messages %}
+            <ul class="messages-auth">
+                {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+
+                <div class="auth-form-group">
+                    <label for="id_username">用户名</label>
+                    <input type="text" name="username" id="id_username" class="auth-input" placeholder="请输入用户名"
+                        required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="id_password">密码</label>
+                    <input type="password" name="password" id="id_password" class="auth-input" placeholder="请输入密码"
+                        required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>登录身份</label>
+                    <div class="role-selector">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="passenger" checked>
+                            <span class="role-icon"><i class="fas fa-user"></i></span>
+                            <span class="role-label">乘客</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="driver">
+                            <span class="role-icon"><i class="fas fa-car"></i></span>
+                            <span class="role-label">司机</span>
+                        </label>
+                    </div>
+                </div>
+
+                {% if form.errors %}
+                <div class="auth-errors">
+                    {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                    <p>{{ error }}</p>
+                    {% endfor %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <button type="submit" class="auth-submit-btn">
+                    <i class="fas fa-sign-in-alt"></i> 登录
+                </button>
+            </form>
+
+            <div class="auth-links">
+                <a href="{% url 'register' %}" class="auth-link">
+                    <i class="fas fa-user-plus"></i> 还没有账号？立即注册
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 引入 SweetAlert2 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {% if error_message %}
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: '登录失败',
+            text: '{{ error_message }}'
+        });
+    </script>
+    {% endif %}
+
+</body>
+
+</html>

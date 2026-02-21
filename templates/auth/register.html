@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShareRide</title>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <!-- 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2 class="auth-title">注册账号</h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="auth-message {% if message.tags %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <!-- 基本信息 -->
+                <div class="auth-form-group">
+                    <label for="username"><i class="fas fa-user"></i> 用户名</label>
+                    <input type="text" id="username" name="username" required placeholder="请输入用户名">
+                    {% if form.username.errors %}
+                        <div class="auth-error">{{ form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> 邮箱</label>
+                    <input type="email" id="email" name="email" required placeholder="请输入邮箱">
+                    {% if form.email.errors %}
+                        <div class="auth-error">{{ form.email.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="phone_number"><i class="fas fa-phone"></i> 手机号</label>
+                    <input type="tel" id="phone_number" name="phone_number" required placeholder="请输入手机号">
+                    {% if form.phone_number.errors %}
+                        <div class="auth-error">{{ form.phone_number.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="password1"><i class="fas fa-lock"></i> 密码</label>
+                    <input type="password" id="password1" name="password1" required placeholder="请输入密码">
+                    {% if form.password1.errors %}
+                        <div class="auth-error">{{ form.password1.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="password2"><i class="fas fa-lock"></i> 确认密码</label>
+                    <input type="password" id="password2" name="password2" required placeholder="请再次输入密码">
+                    {% if form.password2.errors %}
+                        <div class="auth-error">{{ form.password2.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- 个人信息 -->
+                <div class="auth-form-group">
+                    <label for="gender"><i class="fas fa-venus-mars"></i> 性别</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">请选择性别</option>
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                    </select>
+                    {% if form.gender.errors %}
+                        <div class="auth-error">{{ form.gender.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="age"><i class="fas fa-birthday-cake"></i> 年龄</label>
+                    <input type="number" id="age" name="age" min="18" max="100" required placeholder="请输入年龄">
+                    {% if form.age.errors %}
+                        <div class="auth-error">{{ form.age.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- 用户类型 -->
+                <div class="auth-form-group">
+                    <label for="role"><i class="fas fa-user-tag"></i> 用户类型</label>
+                    <select id="role" name="role" required>
+                        <option value="">请选择用户类型</option>
+                        <option value="passenger">乘客</option>
+                        <option value="driver">司机</option>
+                    </select>
+                    {% if form.role.errors %}
+                        <div class="auth-error">{{ form.role.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- 司机特有信息 -->
+                <div id="driver-fields" style="display: none;">
+                    <div class="auth-form-group">
+                        <label for="license_number"><i class="fas fa-id-card"></i> 驾驶证号</label>
+                        <input type="text" id="license_number" name="license_number" placeholder="请输入驾驶证号">
+                        {% if form.license_number.errors %}
+                            <div class="auth-error">{{ form.license_number.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="auth-form-group">
+                        <label for="license_expiry"><i class="fas fa-calendar-alt"></i> 驾驶证有效期</label>
+                        <input type="date" id="license_expiry" name="license_expiry">
+                        {% if form.license_expiry.errors %}
+                            <div class="auth-error">{{ form.license_expiry.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="auth-form-group">
+                        <label for="license_image"><i class="fas fa-image"></i> 驾驶证照片</label>
+                        <input type="file" id="license_image" name="license_image" accept="image/*">
+                        {% if form.license_image.errors %}
+                            <div class="auth-error">{{ form.license_image.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- 头像上传 -->
+                <div class="auth-form-group">
+                    <label for="avatar"><i class="fas fa-camera"></i> 头像（选填）</label>
+                    <input type="file" id="avatar" name="avatar" accept="image/*">
+                    {% if form.avatar.errors %}
+                        <div class="auth-error">{{ form.avatar.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="auth-submit-btn">注册</button>
+            </form>
+
+            <div class="auth-link">
+                已有账号？<a href="{% url 'login' %}">立即登录</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 根据用户类型显示/隐藏司机特有字段
+        document.getElementById('role').addEventListener('change', function() {
+            const driverFields = document.getElementById('driver-fields');
+            if (this.value === 'driver') {
+                driverFields.style.display = 'block';
+                // 设置司机特有字段为必填
+                document.getElementById('license_number').required = true;
+                document.getElementById('license_expiry').required = true;
+                document.getElementById('license_image').required = true;
+            } else {
+                driverFields.style.display = 'none';
+                // 取消司机特有字段的必填
+                document.getElementById('license_number').required = false;
+                document.getElementById('license_expiry').required = false;
+                document.getElementById('license_image').required = false;
+            }
+        });
+
+        // 设置驾驶证有效期的最小日期为今天
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('license_expiry').min = today;
+    </script>
+</body>
+
+</html>

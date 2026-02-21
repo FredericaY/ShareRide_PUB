@@ -1,0 +1,379 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333333;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    height: 100vh;
+}
+
+/* 地图容器样式 */
+#map-container {
+    width: 100%;
+    height: 200px;
+    background-color: #f5f5f5;
+}
+
+/* 搜索栏样式 */
+.sticky-search-container {
+    padding: 12px 20px;
+    background-color: transparent;
+    box-shadow: none;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 100;
+    margin-bottom: 10px;
+}
+
+.sticky-search-container.fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    max-width: 500px;
+    margin: 0 auto;
+    z-index: 1000;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    animation: slideDown 0.3s ease;
+    padding: 12px 20px;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.search-box {
+    background: white;
+    border-radius: 12px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+    width: calc(100% - 100px); /* 为更大的加号按钮留出空间 */
+    margin: 0 auto;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #e0e0e0;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 8px;
+    font-size: var(--font-size-base);
+    outline: none;
+    background: transparent;
+    color: #333333;
+}
+
+.search-input::placeholder {
+    color: #999999;
+    font-size: var(--font-size-sm);
+}
+
+.search-input:focus {
+    color: #000000;
+}
+
+.search-divider {
+    width: 1px;
+    height: 20px;
+    background: #e0e0e0;
+    margin: 0 8px;
+    flex-shrink: 0; /* 防止分隔线被压缩 */
+}
+
+.search-button {
+    flex-shrink: 0; /* 防止按钮被压缩 */
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-button:hover {
+    background: #f5f5f5;
+    color: #333333;
+}
+
+.search-button:active {
+    transform: scale(0.95);
+}
+
+.search-button i {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.search-button:hover i {
+    transform: scale(1.1);
+}
+
+/* 搜索结果提示样式 */
+.subtitle {
+    text-align: left;
+    color: #666666;
+    margin: 16px 0 24px;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+}
+
+.subtitle strong {
+    color: #000000;
+    font-weight: 600;
+}
+
+/* 无搜索结果提示样式 */
+.no-rides-message {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    margin: 24px 0;
+}
+
+.no-rides-message p {
+    margin: 8px 0;
+    color: #666666;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+}
+
+.btn-primary {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    padding: 12px 24px;
+}
+
+/* 主内容区样式 */
+.main-content {
+    padding: 0 20px 240px; /* 显著增加底部内边距，确保内容完全不被遮挡 */
+    position: relative;
+    min-height: calc(100vh - 200px);
+}
+
+.header {
+    display: none;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #777777;
+    margin-bottom: 10px;
+}
+
+.ride-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.ride-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: 12px;
+    color: #e74c3c;
+    line-height: var(--line-height-tight);
+}
+
+.ride-detail {
+    font-size: var(--font-size-sm);
+    margin-bottom: 6px;
+    display: flex;
+    line-height: var(--line-height-normal);
+}
+
+.detail-label {
+    font-weight: var(--font-weight-medium);
+    margin-right: 6px;
+    color: #333333;
+    min-width: 70px;
+}
+
+.detail-value {
+    color: #555555;
+    flex: 1;
+}
+
+/* 底部加号按钮样式 */
+.add-button {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 65px;
+    height: 65px;
+    background-color: #000000;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    text-decoration: none;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.add-button:hover {
+    background-color: #333333;
+    transform: scale(1.05);
+}
+
+.add-button:active {
+    transform: scale(0.95);
+}
+
+/* 响应式调整 */
+@media (max-width: 480px) {
+    .sticky-search-container {
+        padding: 8px;
+    }
+
+    .search-box {
+        width: calc(100% - 75px); /* 移动端更小的加号按钮 */
+        padding: 6px 10px;
+    }
+
+    .add-button {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+        bottom: 70px;
+        right: 15px;
+    }
+
+    .main-content {
+        padding: 0 20px 220px; /* 移动端适当调整底部内边距 */
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .sticky-search-container {
+        padding: 10px;
+    }
+
+    .search-box {
+        width: calc(100% - 85px);
+        padding: 8px 12px;
+    }
+
+    .add-button {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+        bottom: 75px;
+        right: 18px;
+    }
+
+    .main-content {
+        padding: 0 20px 230px; /* 平板端适当调整底部内边距 */
+    }
+}
+
+@media (min-width: 769px) {
+    .sticky-search-container {
+        padding: 15px;
+    }
+
+    .search-box {
+        width: calc(100% - 100px);
+        padding: 10px 15px;
+    }
+
+    .add-button {
+        width: 65px;
+        height: 65px;
+        font-size: 32px;
+        bottom: 80px;
+        right: 20px;
+    }
+
+    .main-content {
+        padding: 0 20px 240px; /* 桌面端保持较大的底部内边距 */
+    }
+}
+
+/* 确保搜索框和加号按钮在固定状态下的正确显示 */
+.sticky-search-container.fixed + .main-content {
+    padding-top: 60px; /* 为固定的搜索框留出空间 */
+}
+
+/* 底部导航栏调整 */
+.bottom-navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    padding: 12px 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 99;
+}
+
+.nav-item {
+    font-size: var(--font-size-xs);
+}
+
+.nav-item i {
+    font-size: var(--font-size-lg);
+    margin-bottom: 4px;
+}
+
+/* 加入行程表单样式 */
+.join-form {
+    margin-top: 16px;
+}
+
+.seats-selector input {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+}
+
+.join-button {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    padding: 10px 16px;
+}
+
+/* 确保最后一个卡片有足够的底部间距 */
+.ride-card:last-child {
+    margin-bottom: 32px; /* 增加最后一个卡片的底部间距 */
+}
+

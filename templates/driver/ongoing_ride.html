@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShareRide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/driver_ongoing_ride.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+    <div class="mx-auto max-w-[500px] min-h-screen pb-24">
+        <!-- 顶部导航栏 -->
+        <div class="top-bar ongoing-page">
+            <div class="top-bar-left">
+                <h1 class="top-bar-title">当前行程</h1>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content ongoing-ride-content">
+            <!-- 进行中的拼车行程 -->
+            {% if ongoing_orders %}
+            <!-- === 待处理申请 === -->
+            {% if pending_bookings %}
+            <div class="section-title">待处理乘客申请</div>
+            {% for booking in pending_bookings %}
+            <div class="ride-card request-card">
+                <div class="ride-title">
+                    {{ booking.passenger.username }} 申请 {{ booking.seats_requested }} 座
+                    <span class="status-badge status-pending">待处理</span>
+                </div>
+                <div class="button-group">
+                    <a href="{% url 'update_booking_status' booking.id 'accept' %}"
+                        class="action-button accept-button">接受</a>
+                    <a href="{% url 'update_booking_status' booking.id 'reject' %}"
+                        class="action-button cancel-button">拒绝</a>
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- === 行程总览 === -->
+            <div class="section-title">行程信息</div>
+            <div class="ride-card">
+                <div class="ride-title">
+                    {{ ongoing_ride.origin }} → {{ ongoing_ride.destination }}
+                    <span
+                        class="status-badge {% if driver_order.is_completed %}status-finished{% else %}status-running{% endif %}">
+                        {% if driver_order.is_completed %}已完成{% else %}进行中{% endif %}
+                    </span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">车辆：</span>
+                    <span class="detail-value">{{ ongoing_ride.vehicle.model }}</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">出发时间：</span>
+                    <span class="detail-value">{{ ongoing_ride.departure_time|date:"Y-m-d H:i" }}</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">可用座位：</span>
+                    <span class="detail-value">{{ ongoing_ride.available_seats }}</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">价格：</span>
+                    <span class="detail-value">¥{{ ongoing_ride.price }} / 位</span>
+                </div>
+
+                <!-- 开关：是否继续接客 -->
+                <form action="{% url 'toggle_ride_active' ongoing_ride.id %}" method="post">
+                    {% csrf_token %}
+                    <div class="switch-group">
+                        <label class="switch-label">继续接客</label>
+                        <label class="switch">
+                            <input type="checkbox" name="is_active" {% if ongoing_ride.is_active %}checked{% endif %}
+                                onchange="this.form.submit();">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </form>
+
+                <!-- 按钮：行程完成 -->
+                {% if not driver_order.is_completed %}
+                <form action="{% url 'complete_ride' driver_order.id %}" method="post">
+                    {% csrf_token %}
+                    <div class="button-group">
+                        <button type="submit" class="action-button finish-button">标记为已完成</button>
+                    </div>
+                </form>
+                {% endif %}
+            </div>
+
+            <!-- === 已接受乘客列表 === -->
+            <div class="section-title">已上车乘客</div>
+            {% if accepted_bookings %}
+            {% for booking in accepted_bookings %}
+            <div class="ride-card passenger-card">
+                <div class="ride-title">
+                    {{ booking.passenger.username }}
+                    <span class="status-badge status-accepted">已接受</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">座位数：</span>
+                    <span class="detail-value">{{ booking.seats_requested }}</span>
+                </div>
+                <div class="ride-detail">
+                    <span class="detail-label">联系电话：</span>
+                    <span class="detail-value">{{ booking.passenger.phone_number }}</span>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>暂无已上车乘客。</p>
+            {% endif %}
+
+            {% else %}
+            <!-- 没有正在进行的行程 -->
+            <div class="no-ongoing-ride">
+                <i class="fas fa-car"></i>
+                <p>您当前没有进行中的行程</p>
+                <p>去首页看看有没有合适的拼车申请？</p>
+                {% if user.role == 'passenger' %}
+                <a href="{% url 'passenger_index' %}">浏览拼车行程</a>
+                {% else %}
+                <a href="{% url 'driver_index' %}">浏览拼车申请</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <nav class="bottom-navbar">
+            <a href="{% url 'driver_index' %}" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>首页</span>
+            </a>
+            <a href="{% url 'driver_ongoing_ride' %}" class="nav-item active">
+                <i class="fas fa-car"></i>
+                <span>当前行程</span>
+            </a>
+            <a href="{% url 'driver_orders' %}" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>历史行程</span>
+            </a>
+            <a href="{% url 'user_profile' %}" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>我的</span>
+            </a>
+        </nav>
+    </div>
+</body>
+
+</html>

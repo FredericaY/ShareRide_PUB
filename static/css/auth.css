@@ -1,0 +1,497 @@
+/* 重置基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 认证页面基础样式 */
+.auth-page {
+    background-color: #ffffff;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 认证容器样式 */
+.auth-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 认证卡片样式 */
+.auth-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0f0f0;
+    overflow-x: hidden;
+}
+
+/* 认证标题样式 */
+.auth-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: #333333;
+    margin-bottom: 24px;
+    text-align: center;
+    line-height: var(--line-height-tight);
+}
+
+/* 表单组样式 */
+.auth-form-group {
+    margin-bottom: 20px;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.auth-form-group label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+.auth-form-group input,
+.auth-form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: var(--font-size-base);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #f8f9fa;
+    color: #333333;
+    transition: all 0.3s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.auth-form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8.825L1.175 4 2.05 3.125 6 7.075 9.95 3.125 10.825 4z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+
+.auth-form-group input:focus,
+.auth-form-group select:focus {
+    border-color: #000000;
+    background: #ffffff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+.auth-form-group input::placeholder {
+    color: #999999;
+    font-size: var(--font-size-sm);
+}
+
+/* 错误信息样式 */
+.auth-error {
+    color: #dc3545;
+    font-size: var(--font-size-sm);
+    margin-top: 6px;
+    line-height: var(--line-height-normal);
+}
+
+/* 提交按钮样式 */
+.auth-submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #000000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 24px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.auth-submit-btn:hover {
+    background: #333333;
+    transform: translateY(-1px);
+}
+
+.auth-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* 链接样式 */
+.auth-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: var(--font-size-sm);
+    color: #666666;
+}
+
+.auth-link a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: var(--font-weight-medium);
+    transition: color 0.3s ease;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.auth-link a:hover {
+    color: #333333;
+    background: #f5f5f5;
+}
+
+/* 消息提示样式 */
+.auth-message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+    width: 100%;
+}
+
+.auth-message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.auth-message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* 响应式调整 */
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 16px 0;
+        width: 100vw;
+    }
+
+    .auth-container {
+        padding: 16px;
+        width: 100%;
+    }
+
+    .auth-card {
+        width: 100%;
+    }
+
+    .auth-title {
+        font-size: var(--font-size-xl);
+        margin-bottom: 20px;
+    }
+
+    .auth-form-group {
+        margin-bottom: 16px;
+    }
+
+    .auth-form-group input,
+    .auth-form-group select {
+        padding: 10px 14px;
+        font-size: var(--font-size-sm);
+    }
+
+    .auth-submit-btn {
+        padding: 12px;
+        margin-top: 20px;
+        font-size: var(--font-size-sm);
+    }
+
+    .auth-link {
+        margin-top: 12px;
+    }
+
+    .auth-message {
+        padding: 10px 14px;
+        margin-bottom: 12px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .auth-page {
+        padding: 24px 0;
+        width: 100vw;
+    }
+
+    .auth-container {
+        padding: 24px;
+        width: 100%;
+    }
+
+    .auth-card {
+        width: 100%;
+    }
+
+    .auth-title {
+        font-size: var(--font-size-2xl);
+        margin-bottom: 24px;
+    }
+}
+
+@media (min-width: 769px) {
+    .auth-page {
+        padding: 32px 0;
+        width: 100vw;
+    }
+
+    .auth-container {
+        padding: 32px;
+        width: 100%;
+    }
+
+    .auth-card {
+        width: 100%;
+    }
+
+    .auth-title {
+        font-size: var(--font-size-3xl);
+        margin-bottom: 28px;
+    }
+
+    .auth-form-group input,
+    .auth-form-group select {
+        padding: 14px 18px;
+    }
+
+    .auth-submit-btn {
+        padding: 16px;
+    }
+
+    .auth-submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* 横屏模式优化 */
+@media (max-height: 600px) and (orientation: landscape) {
+    .auth-page {
+        padding: 16px 0;
+        align-items: flex-start;
+        width: 100vw;
+    }
+
+    .auth-container {
+        padding: 16px;
+        width: 100%;
+    }
+
+    .auth-card {
+        width: 100%;
+    }
+
+    .auth-form-group {
+        margin-bottom: 12px;
+    }
+
+    .auth-title {
+        margin-bottom: 16px;
+    }
+
+    .auth-submit-btn {
+        margin-top: 16px;
+    }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    .auth-page {
+        background-color: #1a1a1a;
+    }
+
+    .auth-card {
+        background: #242424;
+        border-color: #333333;
+    }
+
+    .auth-title {
+        color: #ffffff;
+    }
+
+    .auth-form-group label {
+        color: #e0e0e0;
+    }
+
+    .auth-form-group input,
+    .auth-form-group select {
+        background: #333333;
+        border-color: #404040;
+        color: #ffffff;
+    }
+
+    .auth-form-group input:focus,
+    .auth-form-group select:focus {
+        border-color: #ffffff;
+        background: #404040;
+    }
+
+    .auth-form-group input::placeholder {
+        color: #999999;
+    }
+
+    .auth-link {
+        color: #999999;
+    }
+
+    .auth-link a {
+        color: #ffffff;
+    }
+
+    .auth-link a:hover {
+        background: #333333;
+    }
+
+    .auth-submit-btn {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .auth-submit-btn:hover {
+        background: #e0e0e0;
+    }
+}
+
+/* 确保内容不会溢出 */
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 修复 iOS Safari 的 100vh 问题 */
+@supports (-webkit-touch-callout: none) {
+    .auth-container {
+        min-height: -webkit-fill-available;
+    }
+}
+
+/* 角色选择器样式 */
+.role-selector {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.role-option {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+}
+
+.role-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.role-option .role-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px;
+    background-color: #f5f5f5;
+    border: 2px solid #f0f0f0;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.role-option .role-icon i {
+    font-size: var(--font-size-xl);
+    color: #666666;
+    transition: color 0.2s ease;
+}
+
+.role-option .role-label {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    font-size: var(--font-size-sm);
+    color: #666666;
+    transition: color 0.2s ease;
+}
+
+.role-option input[type="radio"]:checked + .role-icon {
+    background-color: #333333;
+    border-color: #333333;
+}
+
+.role-option input[type="radio"]:checked + .role-icon i {
+    color: #ffffff;
+}
+
+.role-option input[type="radio"]:checked ~ .role-label {
+    color: #333333;
+    font-weight: var(--font-weight-medium);
+}
+
+.role-option:hover .role-icon {
+    border-color: #333333;
+}
+
+.role-option:hover .role-icon i,
+.role-option:hover .role-label {
+    color: #333333;
+}
+
+/* 暗色模式支持 */
+@media (prefers-color-scheme: dark) {
+    .role-option .role-icon {
+        background-color: #333333;
+        border-color: #404040;
+    }
+
+    .role-option .role-icon i {
+        color: #999999;
+    }
+
+    .role-option .role-label {
+        color: #999999;
+    }
+
+    .role-option input[type="radio"]:checked + .role-icon {
+        background-color: #666666;
+        border-color: #666666;
+    }
+
+    .role-option input[type="radio"]:checked + .role-icon i {
+        color: #ffffff;
+    }
+
+    .role-option input[type="radio"]:checked ~ .role-label {
+        color: #ffffff;
+    }
+
+    .role-option:hover .role-icon {
+        border-color: #666666;
+    }
+
+    .role-option:hover .role-icon i,
+    .role-option:hover .role-label {
+        color: #ffffff;
+    }
+}

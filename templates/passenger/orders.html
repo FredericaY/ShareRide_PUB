@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShareRide</title>
+    <!-- 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+<div class="mx-auto max-w-[500px] min-h-screen bg-[#f9f9f9] relative">
+
+    <!-- 顶部导航栏 -->
+    <div class="top-bar ongoing-page">
+        <div class="top-bar-left">
+            <h1 class="top-bar-title">历史行程</h1>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content p-4 mb-20 space-y-4">
+        {% for order in orders %}
+        <a href="{% url 'passenger_order_detail' order.id %}"
+           class="block border rounded-xl shadow-md p-4 bg-white hover:shadow-lg transition-all duration-200">
+            <div class="grid grid-cols-3 gap-x-3 gap-y-2 items-center">
+
+                <!-- 时间 + 起终点 -->
+                <div class="text-[13px] text-gray-500 leading-tight">
+                    <div>{{ order.date|date:"Y年n月j日" }}</div>
+                    <div class="font-bold text-[15px] text-gray-800">{{ order.origin }} → {{ order.destination }}</div>
+                </div>
+
+                <!-- 预定信息 -->
+                <div class="text-sm text-gray-700 leading-tight">
+                    <div>座位：{{ order.seats }}个</div>
+                    <div>金额：¥{{ order.fare }}</div>
+                </div>
+
+                <!-- 状态 -->
+                <div class="text-right text-xs leading-tight font-medium">
+                    <div class="{% if order.main_status == '进行中' %}text-blue-600{% else %}text-green-600{% endif %}">
+                        {{ order.main_status }}
+                    </div>
+                    <div class="{% if order.sub_status == '待审核' %}text-yellow-500
+                                {% elif order.sub_status == '已拒绝' %}text-red-500
+                                {% elif order.sub_status == '已支付' or order.sub_status == '已接受' %}text-green-600
+                                {% else %}text-gray-500{% endif %}">
+                        {{ order.sub_status }}
+                    </div>
+                </div>
+
+            </div>
+        </a>
+        {% empty %}
+        <p class="text-center text-gray-400 mt-8">暂无订单记录</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- 底部导航 -->
+<nav class="bottom-navbar">
+    {% if user.role == 'passenger' %}
+    <a href="{% url 'passenger_index' %}" class="nav-item">
+        <i class="fas fa-home"></i><span>首页</span>
+    </a>
+    <a href="{% url 'passenger_ongoing_ride' %}" class="nav-item">
+        <i class="fas fa-car"></i><span>当前行程</span>
+    </a>
+    <a href="{% url 'passenger_orders' %}" class="nav-item active">
+        <i class="fas fa-history"></i><span>历史行程</span>
+    </a>
+    {% else %}
+    <a href="{% url 'driver_index' %}" class="nav-item">
+        <i class="fas fa-home"></i><span>首页</span>
+    </a>
+    <a href="{% url 'driver_ongoing_ride' %}" class="nav-item">
+        <i class="fas fa-car"></i><span>当前行程</span>
+    </a>
+    <a href="{% url 'driver_orders' %}" class="nav-item active">
+        <i class="fas fa-history"></i><span>历史行程</span>
+    </a>
+    {% endif %}
+    <a href="{% url 'user_profile' %}" class="nav-item">
+        <i class="fas fa-user"></i><span>我的</span>
+    </a>
+</nav>
+
+</body>
+</html>

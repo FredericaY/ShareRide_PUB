@@ -1,0 +1,182 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareRide</title>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/passenger_index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/passenger_add_request.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <!-- 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="top-bar add-request-page">
+        <div class="top-bar-left">
+            <a href="{% url 'passenger_index' %}" class="back-button">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            <div>
+                <h1 class="top-bar-title">发布拼车请求</h1>
+                <div class="top-bar-subtitle">填写您的行程信息，等待司机接单</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST" class="request-form" id="requestForm">
+            {% csrf_token %}
+            <input type="hidden" id="originLng" name="origin_lng">
+            <input type="hidden" id="originLat" name="origin_lat">
+            <input type="hidden" id="destinationLng" name="destination_lng">
+            <input type="hidden" id="destinationLat" name="destination_lat">
+            
+            <!-- 地点选择 -->
+            <div class="form-group">
+                <div class="location-selector">
+                    <div class="location-input">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="origin" name="origin" placeholder="请输入起点" required>
+                    </div>
+                    <div class="location-input">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="destination" name="destination" placeholder="请输入终点" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 出发时间选择 -->
+            <div class="form-group">
+                <label for="departure_time">期望出发时间</label>
+                <div class="datetime-input">
+                    <input type="date" id="departure_date" name="departure_date" required>
+                    <input type="time" id="departure_time" name="departure_time" required>
+                </div>
+            </div>
+
+            <!-- 座位数选择 -->
+            <div class="form-group">
+                <label for="seats">需要的座位数</label>
+                <div class="seats-selector">
+                    <button type="button" id="decreaseSeats">-</button>
+                    <input type="number" id="seats" name="seats_requested" 
+                           value="1" min="1" max="4" readonly>
+                    <button type="button" id="increaseSeats">+</button>
+                </div>
+            </div>
+
+            <!-- 备注信息 -->
+            <div class="form-group">
+                <label for="notes">备注信息（选填）</label>
+                <textarea id="notes" name="notes" class="notes-textarea" 
+                          placeholder="请输入备注信息，如：携带行李、特殊要求等"></textarea>
+            </div>
+
+            <!-- 提交按钮 -->
+            <button type="submit" class="submit-button" id="submitButton">发布请求</button>
+        </form>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="bottom-navbar">
+        {% if user.role == 'passenger' %}
+        <a href="{% url 'passenger_index' %}" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="{% url 'passenger_ongoing_ride' %}" class="nav-item">
+            <i class="fas fa-car"></i>
+            <span>当前行程</span>
+        </a>
+        <a href="{% url 'passenger_orders' %}" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>历史行程</span>
+        </a>
+        {% else %}
+        <a href="{% url 'driver_index' %}" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="{% url 'driver_ongoing_ride' %}" class="nav-item">
+            <i class="fas fa-car"></i>
+            <span>当前行程</span>
+        </a>
+        <a href="{% url 'driver_orders' %}" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>历史行程</span>
+        </a>
+        {% endif %}
+        <a href="{% url 'user_profile' %}" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </nav>
+
+    <script>
+        // 座位数选择
+        const seatsInput = document.getElementById('seats');
+        const decreaseBtn = document.getElementById('decreaseSeats');
+        const increaseBtn = document.getElementById('increaseSeats');
+
+        decreaseBtn.addEventListener('click', () => {
+            const currentValue = parseInt(seatsInput.value);
+            if (currentValue > 1) {
+                seatsInput.value = currentValue - 1;
+            }
+        });
+
+        increaseBtn.addEventListener('click', () => {
+            const currentValue = parseInt(seatsInput.value);
+            if (currentValue < 4) {
+                seatsInput.value = currentValue + 1;
+            }
+        });
+
+        // 设置日期时间选择器的最小值为当前时间
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+
+        // 只限制日期不能选择今天之前的日期
+        document.getElementById('departure_date').min = `${year}-${month}-${day}`;
+
+        // 表单验证
+        document.getElementById('requestForm').addEventListener('submit', function(e) {
+            const origin = document.getElementById('origin').value;
+            const destination = document.getElementById('destination').value;
+            const departureDate = document.getElementById('departure_date').value;
+            const departureTime = document.getElementById('departure_time').value;
+
+            if (!origin || !destination) {
+                e.preventDefault();
+                alert('请填写起点和终点');
+                return;
+            }
+
+            if (!departureDate || !departureTime) {
+                e.preventDefault();
+                alert('请选择出发时间');
+                return;
+            }
+
+            // 如果验证通过，让表单继续提交
+            // 不需要 e.preventDefault()，让表单正常提交
+        });
+    </script>
+</body>
+</html>

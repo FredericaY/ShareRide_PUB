@@ -1,0 +1,6 @@
+Django==5.0.2
+python-dotenv==1.0.1
+Pillow==10.2.0  # for image handling
+django-crispy-forms==2.1  # for better form rendering
+crispy-bootstrap5==2024.2  # bootstrap 5 template pack for crispy forms
+django-widget-tweaks==1.5.0  # for better form widget customization 
